@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>HearthLedger — Household Budget</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>HearthLedger</h1>
+      <nav class="nav" role="tablist" aria-label="Main navigation">
+        <button class="nav-btn active" role="tab" data-view="overview" aria-selected="true">Overview</button>
+        <button class="nav-btn" role="tab" data-view="envelopes" aria-selected="false">Envelopes</button>
+        <button class="nav-btn" role="tab" data-view="ledger" aria-selected="false">Ledger</button>
+        <button class="nav-btn" role="tab" data-view="bills" aria-selected="false">Bills</button>
+        <button class="nav-btn" role="tab" data-view="settings" aria-selected="false">Settings</button>
+      </nav>
+    </header>
+
+    <main class="main" id="app-root" role="main">
+    </main>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal">
+      <h3 id="modal-title"></h3>
+      <form id="modal-form">
+        <div class="form-group">
+          <label for="modal-name">Name</label>
+          <input type="text" id="modal-name" name="name" required autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="modal-target">Target Amount</label>
+          <input type="number" id="modal-target" name="target" min="1" step="10" required>
+        </div>
+        <div class="form-group">
+          <label for="modal-category">Category</label>
+          <select id="modal-category" name="category" required>
+            <option value="">Select category…</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="modal-due-day">Due Day (1–31)</label>
+          <input type="number" id="modal-due-day" name="dueDay" min="1" max="31" required>
+        </div>
+        <div class="form-group">
+          <label for="modal-amount">Amount</label>
+          <input type="number" id="modal-amount" name="amount" min="0.01" step="0.01" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-action="modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" data-action="modal-submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
